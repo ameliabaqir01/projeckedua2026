@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Pulau Halmahera</title>
+  <!-- Hubungkan ke file CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button class="menu-toggle" id="menuToggle">&#9776;</button>
+    <h1>Pulau Halmahera</h1>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <h2>Menu</h2>
+    <ul>
+      <li><a href="index.html">🏠 Beranda</a></li>
+      <li><a href="konten.html">🌿 Konten</a></li>
+      <li><a href="profil.html">👤 Profil</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h2>Selamat Datang di Pulau Halmahera</h2>
+    <p>Jelajahi keindahan alam, pantai, hutan tropis, gunung, dan terumbu karang yang menakjubkan dari Pulau Halmahera. Klik menu di kiri atas untuk melihat lebih banyak konten!z</p>
+
+    <div class="slider">
+      <div class="slides">
+        <img src="pantai halmahera.jpg" class="active" alt="Pantai Halmahera">
+        <img src="hutan halmahera.jpg" alt="Hutan Halmahera">
+        <img src="trumbukarang halamahera.png" alt="Terumbu Karang Halmahera">
+        <img src="keindahan halmahera.jpg" alt="Keindahan Halmahera">
+      </div>
+      <div class="slider-buttons">
+        <button id="prev">&#10094;</button>
+        <button id="next">&#10095;</button>
+      </div>
+    </div>
+
+    <div class="caption">Pantai Halmahera dengan pasir putih dan laut jernih</div>
+    <div class="description">
+      Pantai-pantai di Halmahera terkenal dengan keindahan air laut biru kehijauan dan pasir putih lembutnya. Banyak wisatawan datang untuk berenang, berjemur, atau menikmati matahari terbenam yang menakjubkan.
+    </div>
+  </main>
+
+  <script>
+    // Sidebar toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+
+    // Slider
+    const slides = document.querySelectorAll('.slides img');
+    const caption = document.querySelector('.caption');
+    const description = document.querySelector('.description');
+    let currentIndex = 0;
+
+    const captions = [
+      "Pantai Halmahera dengan pasir putih dan laut jernih",
+      "Hutan tropis yang lebat dan masih alami",
+      "Perairan kaya terumbu karang, cocok untuk snorkeling dan diving",
+      "Keindahan alam dan budaya lokal Halmahera yang menawan"
+    ];
+
+    const descriptions = [
+      "Pantai-pantai di Halmahera terkenal dengan keindahan air laut biru kehijauan dan pasir putih lembutnya.",
+      "Pulau Halmahera memiliki hutan hujan tropis yang menjadi rumah bagi berbagai flora dan fauna endemik.",
+      "Di perairan Halmahera, terbentang hamparan terumbu karang yang tumbuh subur di dasar laut. Di antara jernihnya air dan hembusan arus yang tenang, karang-karang ini menjadi tempat hidup bagi beragam biota laut. Keindahannya bukan hanya memanjakan mata, tapi juga menjadi tanda betapa kayanya alam bawah laut Halmahera yang masih terjaga.",
+      "Gunung megah di Pulau Halmahera yang berdiri kokoh di tepi laut. Pemandangan ini menggambarkan perpaduan antara kekuatan alam dan ketenangan laut, menjadi daya tarik utama bagi para wisatawan dan pendaki."
+    ];
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      caption.textContent = captions[index];
+      description.textContent = descriptions[index];
+    }
+
+    document.getElementById('next').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      showSlide(currentIndex);
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      showSlide(currentIndex);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil - Pulau Halmahera</title>
+  <link rel="stylesheet" href="profil.css">
+</head>
+<body>
+  <header>
+    <button class="menu-toggle" id="menuToggle">&#9776;</button>
+    <h1>Profil Diriku</h1>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <h2>Menu</h2>
+    <ul>
+      <li><a href="index.html">🏠 Beranda</a></li>
+      <li><a href="konten.html">🌿 Konten</a></li>
+      <li><a href="profil.html">👤 Profil</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="container">
+      <img src="foto - Copy.jpg" alt="Foto Profil" class="profile-img"> 
+      <div class="profile-info">
+      <h2>Profil Diriku</h2>
+
+    <strong>
+    <p><strong>Nama:</strong> DHIAURRAHMA AMELIA BAQIR</p>
+    <p><strong>No Absen:</strong>07</p>
+    <p><strong>kelas:</strong>XI PPLG 2</p> 
+    <p><strong>NIS:</strong> 2433880</p>
+    
+<p>Halo! Namaku <b>Amelia Baqir</b>. Saya seorang siswi yang suka belajar tentang teknologi dan desain web. 
+    Saya membuat website ini sebagai tugas pemrograman web dengan tema Pulau Halmahera.</p>
+
+    <p>Saya tertarik dengan keindahan alam Indonesia, terutama laut dan gunung. 
+    Melalui website ini, saya ingin memperkenalkan pesona Pulau Halmahera yang luar biasa.</p>
+  <img src="pulau halmahera.jpeg" alt="pulau halmahera" class="foto-img">
+
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Pulau Halmahera
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
